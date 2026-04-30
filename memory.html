@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Memory 📸</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="memory-page">
+  <div class="hearts"></div>
+  <script>
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+  document.querySelector(".hearts").appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+<!-- 🔥 SECTION 1: HERO -->
+<section class="hero">
+  <div class="overlay">
+<h1>Our Story, Told Through Every<br> We Made Together</h1>
+  </div>
+</section>
+
+<!-- 📸 SECTION 2: MASONRY GALLERY -->
+<section class="gallery-section">
+
+
+  <div class="masonry">
+    <img src="folder/A.jpeg">
+    <img src="folder/AA.jpeg">
+    <img src="folder/B.jpeg">
+    <img src="folder/C.jpeg">
+    <img src="folder/D.jpeg">
+    <img src="folder/E.jpeg">
+    <img src="folder/EE.jpeg" alt="">
+    <img src="folder/F.jpeg" alt="">
+    <img src="folder/G.jpeg" alt="">
+    <img src="folder/H.jpeg" alt="">
+    <img src="folder/I.jpeg" alt="">
+    <img src="folder/II.jpeg" alt="">
+    <img src="folder/J.jpeg" alt="">
+    <img src="folder/K.jpeg" alt="">
+    <img src="folder/L.jpeg" alt="">
+    <img src="folder/M.jpeg" alt="">
+    <img src="folder/N.jpeg" alt="">
+    <img src="folder/O.jpeg" alt="">
+    <img src="folder/OO.jpeg" alt="">
+    <img src="folder/P.jpeg" alt="">
+    <img src="folder/PP.jpeg" alt="">
+    <img src="folder/Q.jpeg" alt="">
+    <img src="folder/Z.jpeg" alt="">
+    <img src="folder/R.jpeg" alt="">
+    <img src="folder/RR.jpeg" alt="">
+    <img src="folder/S.jpeg" alt="">
+    <img src="folder/T.jpeg" alt="">
+    <img src="folder/T.jpeg" alt="">
+    <img src="folder/U.jpeg" alt="">
+    <img src="folder/UU.jpeg" alt="">
+    <img src="folder/V.jpeg" alt="">
+    <img src="folder/W.jpeg" alt="">
+    <img src="folder/WW.jpeg" alt="">
+  </div>
+</section>
+
+<!-- 📖 SECTION 3: FLIPBOOK -->
+<section class="flip-section">
+  <h1>look, my book is filled with her</h1>
+
+  <div class="flipbook" id="flipbook">
+
+    <!-- PAGE 1 -->
+    <div class="page">
+      <div class="front">
+        <img src="folder/flip1.jpg">
+      </div>
+      <div class="back">
+        <img src="folder/flip1.jpg">
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page">
+      <div class="front">
+        <img src="folder/flip2.jpg">
+      </div>
+      <div class="back">
+        <img src="folder/flip2.jpg">
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page">
+      <div class="front">
+        <img src="folder/flip3.jpg">
+      </div>
+      <div class="back">
+        <img src="folder/flip3.jpg">
+      </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page">
+      <div class="front">
+        <img src="folder/flip4.jpg">
+      </div>
+      <div class="back">
+        <img src="folder/flip4.jpg">
+      </div>
+    </div>
+
+    
+
+  </div>
+
+  <div class="controls">
+    <button onclick="prevPage()">◀</button>
+    <button onclick="nextPage()">▶</button>
+  </div>
+</section>
+
+<audio id="bg-music" autoplay loop>
+  <source src="assets/hold.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bg-music");
+
+window.addEventListener("click", () => {
+  music.play();
+}, { once: true });
+</script>
+
+<script>
+let current = 0;
+const pages = document.querySelectorAll(".page");
+
+/* urutan layer */
+pages.forEach((p, i) => {
+  p.style.zIndex = pages.length - i;
+});
+
+/* fungsi flip */
+function showPage(index) {
+  pages.forEach((p, i) => {
+    if (i < index) {
+      p.style.transform = "rotateY(-180deg)";
+      p.classList.add("flipped");
+    } else {
+      p.style.transform = "rotateY(0deg)";
+      p.classList.remove("flipped");
+    }
+  });
+}
+
+/* next */
+function nextPage() {
+  if (current < pages.length) {
+    current++;
+    showPage(current);
+  }
+}
+
+/* prev */
+function prevPage() {
+  if (current > 0) {
+    current--;
+    showPage(current);
+  }
+}
+</script>
+
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+
+<a href="index.html" class="back">← Back</a>
+<script>
+function goBack() {
+  window.history.back();
+}
+</script>
+
+
+
+</body>
+</html>

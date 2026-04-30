@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+  <title>Happy Birthday 💖</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- OPENING -->
+<div class="opening-wrapper" id="opening">  
+  <div class="card"> 
+
+    <h1 class="italianno-regular">Happy Birthday!</h1>
+
+    <!-- ENVELOPE -->
+    <div class="envelope-img" onclick="openLetter()">
+      <img src="assets/surat.jpg" alt="envelope">
+    </div>
+
+    <p class="click-text">Click the seal to open</p>
+
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="menu hidden" id="menu">
+  <h2 class="title-menu">These are for you</h2>
+
+  <div class="choices-img">
+
+    <a href="message.html" class="item">
+      <img src="assets/surat.jpg" alt="message">
+      <p>Message</p>
+    </a>
+
+    <a href="flower.html" class="item">
+      <img src="assets/bunga.png" alt="flower">
+      <p>Flower</p>
+    </a>
+
+    <a href="memory.html" class="item">
+      <img src="assets/kamera.png" alt="memory">
+      <p>Memory</p>
+    </a>
+
+  </div>
+</div>
+
+<script>
+function openLetter(){
+  document.getElementById("opening").style.display = "none";
+  document.getElementById("menu").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>

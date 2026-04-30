@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Message 💌</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="message-page">
+
+<!-- 💖 LOVE EFFECT -->
+<div class="hearts"></div>
+
+<!-- 💌 KERTAS -->
+<div class="paper-container fade-up">
+  <div class="paper">
+    <div class="text">
+      <h1>For You</h1>
+      <p id="typing-text"></p>
+    </div>
+  </div>
+</div>
+
+<!-- 📖 SECTION KEDUA -->
+<div class="section-wrapper fade-up">
+  <div class="split-box">
+
+    <div class="left">
+      <div>
+        <h2>All About You, My Love</h2>
+        <p>
+          Aku suka cara kamu melihat dunia, cara kamu tersenyum,
+          dan semua hal kecil yang membuat kamu jadi kamu.
+          Cara kamu menghadapi hari-hari, cara kamu bercerita,
+          bahkan hal-hal sederhana yang mungkin menurut orang lain biasa saja,
+          buat aku itu selalu punya makna lebih.
+
+          Aku suka bagaimana kamu bisa jadi diri sendiri tanpa perlu berpura-pura,
+          dan itu yang bikin aku nyaman ada di dekat kamu.
+          Kamu punya cara sendiri untuk membuat semuanya terasa lebih hangat,
+          lebih hidup, dan lebih berarti.
+
+          Dan tanpa kamu sadari, hal-hal kecil dari kamu itu
+          perlahan jadi hal yang paling aku rindukan.
+        </p>
+      </div>
+    </div>
+
+    <div class="right">
+      <img src="assets/wanda.png" alt="us">
+    </div>
+
+  </div>
+</div>
+
+<!-- 🎬 CLOSING -->
+<div class="closing-section fade-up">
+  <h1>Once Again, Happy Birthday 💖</h1>
+</div>
+
+<audio id="bg-music" autoplay loop> <source src="assets/sarangheo.mp3" type="audio/mpeg"> </audio>
+
+<a href="index.html" class="back">← Back</a>
+
+<!-- ✨ SCRIPT -->
+<script>
+/* ✍️ TYPING EFFECT */
+const text = `Hari ini bukan cuma tentang bertambahnya usia kamu, tapi tentang betapa bersyukurnya aku karena dunia menghadirkan kamu di hidupku. Dari sekian banyak kemungkinan di dunia ini, aku dipertemukan dengan kamu—dan itu adalah salah satu hal terbaik yang pernah terjadi dalam hidup aku.
+Terima kasih ya, sudah hadir dan bertahan sejauh ini. Terima kasih untuk semua tawa yang kamu bagi, semua cerita yang kamu ceritakan, dan semua momen kecil yang tanpa kamu sadari jadi sangat berarti buat aku. Kadang hal sederhana seperti ngobrol sama kamu, denger suara kamu, atau sekadar tahu kamu ada… itu sudah cukup bikin hari aku jadi lebih baik.
+Aku tahu hidup gak selalu mudah, dan kamu juga pasti pernah capek, pernah ragu, bahkan mungkin pernah merasa sendirian. Tapi aku harap kamu selalu ingat—kamu itu kuat, kamu itu berharga, dan kamu pantas mendapatkan semua hal baik di dunia ini. Jangan pernah meragukan diri kamu sendiri, karena di mata aku, kamu selalu lebih dari cukup.
+Di hari spesial kamu ini, aku cuma ingin kamu bahagia. Sesederhana itu. Aku harap semua doa-doa baik kamu satu per satu bisa terwujud. Aku harap langkah kamu selalu dimudahkan, jalan kamu selalu dilapangkan, dan hati kamu selalu dijaga agar tetap hangat.
+Terima kasih sudah jadi kamu.
+Happy birthday, cinta aku.
+Semoga hari ini, besok, dan seterusnya… selalu penuh dengan kebahagiaan.`;
+
+let i = 0;
+const speed = 30;
+
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("typing-text").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
+window.onload = typeWriter;
+
+
+
+/* 💖 LOVE FALL */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+  document.querySelector(".hearts").appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+setInterval(createHeart, 300);
+
+/* ✨ SCROLL ANIMATION */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+document.querySelectorAll(".fade-up").forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+
+<a href="index.html" class="back">← Back</a>
+<script>
+function goBack() {
+  window.history.back();
+}
+</script>
+
+</body>
+</html>
